@@ -4,7 +4,6 @@ import mixpanel from "mixpanel-browser";
 import { useEffect } from "react";
 import './App.css';
 
-// Pages
 const ForSuppliers = () => <h2>For Suppliers</h2>;
 const NewConcepts = () => <h2>New Product Concepts</h2>;
 const Courses = () => <h2>Online Courses</h2>;
@@ -12,7 +11,6 @@ const ExpertTeam = () => <h2>Join Expert Team</h2>;
 const About = () => <h2>About SpecialChem</h2>;
 const Career = () => <h2>Career</h2>;
 
-// Track page views
 function usePageTracking() {
   const location = useLocation();
 
@@ -28,7 +26,6 @@ function usePageTracking() {
   }, [location]);
 }
 
-// Get the page title based on the route
 function getPageTitle(route) {
   const titles = {
     'suppliers': 'For Suppliers',
@@ -41,7 +38,6 @@ function getPageTitle(route) {
   return titles[route] || 'For Suppliers';
 }
 
-// Navigation item click handler
 function handleNavClick(pageName) {
   mixpanel.track("Navigation Click", {
     item: pageName,
